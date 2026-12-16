@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CS201EDS Study Notes: Elementary Data Structures</title>
+<meta name="claude:search" content="Exam revision site for CS201EDS Elementary Data Structures (units 1 to 5: arrays, linked lists, stacks, queues, sorting, searching). Has a progress dashboard, colour-coded notes with dry runs and C code, flashcards, a mock quiz, a focus timer, search and dark mode. Works on phone and laptop.">
+<style>
+:root{--bg:#f4f6fb;--sf:#fff;--ink:#142033;--mu:#56627a;--ln:#e0e6f0;--ac:#3b5bdb;--on:#fff;--cd:#eef2f9;--ok:#15803d;--bad:#b42318;--fs:16px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--sf:#141b2d;--ink:#e8ecf6;--mu:#9aa6bd;--ln:#263149;--ac:#9db4ff;--on:#0b1020;--cd:#0d1424;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--sf:#141b2d;--ink:#e8ecf6;--mu:#9aa6bd;--ln:#263149;--ac:#9db4ff;--on:#0b1020;--cd:#0d1424;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:var(--fs);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:6}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--ln);padding:10px 14px 13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.brand{flex:1 1 170px;line-height:1.25}.brand b{font-size:1.05rem}.brand small{display:block;color:var(--mu);font-size:.76rem}
+#pb{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#3b5bdb,#12b886);transition:width .4s}
+input,button{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#q{flex:2 1 200px;min-width:0;padding:8px 14px;border:1px solid var(--ln);border-radius:99px;background:var(--bg)}
+.hb{border:1px solid var(--ln);background:var(--bg);border-radius:99px;padding:7px 13px;font-size:.86rem;white-space:nowrap}
+.creator-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;font-size:.86rem;font-weight:600;text-decoration:none;white-space:nowrap;color:#fff;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);box-shadow:0 2px 8px rgba(221,42,123,.28);transition:transform .15s,box-shadow .15s}
+.creator-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(221,42,123,.4)}
+.creator-btn:active{transform:translateY(0)}
+.wrap{max-width:1120px;margin:0 auto}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;position:sticky;top:calc(var(--hh,64px) + env(safe-area-inset-top,0px));background:var(--bg);z-index:4}
+nav button{flex:0 0 auto;min-width:122px;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:8px 12px;border-top:4px solid var(--c);text-align:left;line-height:1.25}
+nav b{display:block;font-size:.92rem}nav small{display:block;color:var(--mu);font-size:.72rem}
+.pg{display:block;height:4px;border-radius:9px;background:color-mix(in srgb,currentColor 18%,transparent);margin-top:6px;overflow:hidden}.pg i{display:block;height:100%;background:var(--c)}
+nav button[aria-current="true"]{background:var(--ac);color:var(--on);border-color:var(--ac)}nav button[aria-current="true"] small{color:inherit;opacity:.88}nav button[aria-current="true"] .pg i{background:currentColor}
+main{padding:6px 14px 70px;min-width:0}
+@media(min-width:900px){.wrap{display:grid;grid-template-columns:240px 1fr}nav{flex-direction:column;overflow-y:auto;align-self:start;max-height:calc(100vh - var(--hh,64px) - 8px);padding:16px 0 16px 14px}nav button{min-width:0}main{padding:16px 14px 70px}}
+h2{margin:8px 0 2px;font-size:1.5rem}.sub{color:var(--mu);margin:0 0 14px}.uh h2{border-left:6px solid var(--c,var(--ac));padding-left:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-top:5px solid var(--c,var(--ac));border-radius:14px;padding:14px 18px;margin:0 0 16px;box-shadow:0 1px 2px rgba(20,32,51,.06);scroll-margin-top:calc(var(--hh,64px) + 76px)}
+.card h3{margin:0 0 8px;font-size:1.1rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--c,var(--ac));color:#fff;font-size:.82rem;font-weight:700;flex:none}
+.tag{display:block;flex-basis:100%;font-size:.78rem;color:var(--mu);font-weight:400}
+.card p{margin:.55em 0}.card ul{margin:.5em 0;padding-left:1.25em}.card li{margin:.25em 0}
+.card p b,.card li b,.card td b{font-weight:700;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--c,var(--ac)) 26%,transparent) 0)}
+code,pre{font-family:ui-monospace,Consolas,Menlo,monospace}code{background:var(--cd);border-radius:5px;padding:1px 6px;font-size:.87em}
+pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;overflow-x:auto;font-size:.84rem;line-height:1.55;margin:.7em 0}
+pre i{font-style:normal}.k{color:#c4b5fd}pre i.c{color:#8b9bb8;font-style:italic}.n{color:#fbbf24}.f{color:#67e8f9}
+.sc{overflow-x:auto;margin:.7em 0;border:1px solid var(--ln);border-radius:10px}
+table{border-collapse:collapse;font-size:.9rem;min-width:100%}th,td{padding:7px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln)}
+th{background:color-mix(in srgb,var(--c,var(--ac)) 15%,var(--sf))}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:var(--cd)}
+details{background:var(--cd);border-radius:10px;margin-top:10px;padding:8px 12px}summary{cursor:pointer;font-weight:600;color:var(--ac)}details[open] summary{margin-bottom:4px}
+.acts,.tools{display:flex;gap:8px;flex-wrap:wrap}.acts{margin-top:12px}.tools{margin:0 0 14px}
+.rv,.fl,.tools button{border:1px solid var(--ln);background:var(--bg);border-radius:99px;padding:6px 14px;font-size:.86rem}
+.rv[aria-pressed="true"]{background:var(--ok);color:var(--on);border-color:var(--ok)}.fl[aria-pressed="true"]{background:#f59e0b;color:#1f1300;border-color:#f59e0b}
+.qz .o{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--bg)}
+.o.y{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--sf))}.o.n{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--sf))}
+.ex{font-size:.9rem;color:var(--mu);margin:.2em 0 .6em}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#3b5bdb,#7048e8);color:#fff;border-radius:18px;padding:22px;margin:6px 0 18px}
+.hero h2{margin:0 0 4px;font-size:1.45rem}.hero p{margin:0 0 12px;opacity:.94}
+.ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.28) 0);display:grid;place-items:center;flex:none}
+.ring span{width:74px;height:74px;border-radius:50%;background:#4a4fd8;display:grid;place-items:center;font-weight:700;font-size:1.2rem}
+.cta{display:flex;gap:8px;flex-wrap:wrap}
+.big{border:0;border-radius:99px;padding:9px 18px;font-weight:600;background:var(--ac);color:var(--on)}
+.hero .big{background:#fff;color:#2b3fb5}.hero .big.alt{background:rgba(255,255,255,.2);color:#fff}
+.rt{list-style:none;margin:0 0 18px;padding:0;counter-reset:s}.rt li{counter-increment:s}
+.rt button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin:0 0 8px}
+.rt button::before{content:counter(s);flex:none;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:.85rem}
+.rt small{display:block;color:var(--mu)}
+.fc{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;width:100%;min-height:230px;padding:24px;text-align:center;background:var(--sf);border:1px solid var(--ln);border-top:5px solid var(--ac);border-radius:18px;font-size:1.3rem}
+.fc small,.fc em{color:var(--mu);font-size:.8rem;font-style:normal}.fc span{font-weight:600}
+.row{display:flex;gap:10px;margin-top:12px}.row .big{flex:1}.good{background:var(--ok)}.no{background:var(--bad)}
+.meta,.score{color:var(--mu);margin:0 0 8px}.score{font-weight:600}
+.pn{display:flex;gap:10px;margin-top:20px}.pn button{flex:1;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);text-align:left}.pn button:last-child{text-align:right}.pn small{display:block;color:var(--mu)}.pn span{flex:1}
+#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.9rem;z-index:9;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}#ts.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="brand"><b>CS201EDS Study Notes</b><small id="pl">Elementary Data Structures</small></div><a class="creator-btn" href="https://www.instagram.com/tyagiji.007?igsh=Y2Z2Y2h0eHlocXIy" target="_blank" rel="noopener noreferrer" aria-label="Created by Tyagi Ji - Visit Instagram profile">Created by Tyagi Ji</a><input id="q" type="search" placeholder="Search any topic (stack, merge, formula…)" aria-label="Search notes"><button class="hb" id="tm" aria-label="Study timer: tap to start or pause, double tap to reset">▶ Focus 25:00</button><button class="hb" id="fs" aria-label="Change text size">Aa</button><button class="hb" id="th" aria-label="Switch light or dark theme">Theme</button><i id="pb"></i></header>
+<div class="wrap"><nav id="nv" aria-label="Sections"></nav><main id="mn" tabindex="-1"></main></div>
+<div id="ts" role="status" aria-live="polite"></div>
+<script>
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function md(t){let o="",m="",d=0;const inl=x=>esc(x).replace(/\{\{(.+?)\}\}/g,"<code>$1</code>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"),cl=()=>{if(m=="u")o+="</ul>";if(m=="t")o+="</tbody></table></div>";if(m=="p")o+="</pre>";m=""};
+for(const l of t.trim().split("\n")){
+if(l.startsWith("+ ")){cl();if(d)o+="</div></details>";o+="<details><summary>"+inl(l.slice(2))+"</summary><div>";d=1}
+else if(l.startsWith("- ")){if(m!="u"){cl();o+="<ul>";m="u"}o+="<li>"+inl(l.slice(2))+"</li>"}
+else if(l[0]=="|"){const c=l.slice(1,-1).split("|").map(x=>x.trim());if(m!="t"){cl();o+='<div class="sc"><table><thead><tr>'+c.map(x=>"<th>"+inl(x)+"</th>").join("")+"</tr></thead><tbody>";m="t"}else o+="<tr>"+c.map(x=>"<td>"+inl(x)+"</td>").join("")+"</tr>"}
+else if(l.startsWith("~ ")){if(m!="p"){cl();o+="<pre>";m="p"}else o+="\n";o+=esc(l.slice(2))}
+else{cl();if(l.trim())o+="<p>"+inl(l)+"</p>"}}
+cl();if(d)o+="</div></details>";return o}
+const U=[
+{id:"u1",n:"Unit 1",t:"Introduction",c:"#2f6fed",k:[
+["Data structures: meaning and types",`
+**Data** = raw facts (82, "Emma"). **Information** = processed, meaningful data ("Emma scored 82").
+**Data structure** (1 mark): a way of organising and storing data in memory so it can be accessed and updated efficiently. It has the values, the relationships between them, and the allowed operations.
+- **Primitive:** int, float, char, double, pointer.
+- **Linear:** array, linked list, stack, queue (one after another; one loop visits all).
+- **Non-linear:** tree, graph (hierarchy or network; needs special traversal).
+- **Static:** size fixed at compile time ({{int a[50];}}). **Dynamic:** grows or shrinks at run time with malloc on the heap.`],
+["Operations and overview",`
+Basic operations: traversal, insertion, deletion, searching, sorting, merging.
+| Structure | Idea | Typical cost |
+| Array | contiguous, index access | access O(1), search O(n) |
+| Linked list | nodes joined by pointers | access O(n) |
+| Stack | LIFO, one end | push/pop O(1) |
+| Queue | FIFO, two ends | enqueue/dequeue O(1) |
+| Tree | parent-child hierarchy | balanced BST O(log n) |
+| Graph | vertices and edges | traversal O(V+E) |
+| Hash table | hash function gives the slot | average O(1) |`],
+["Memory allocation (static, dynamic)",`
+Layout, high to low address: **stack** (locals, grows down), free space, **heap** (malloc area, grows up), global/static data, program code.
+| Function | Purpose | Initial value |
+| {{malloc(n*sizeof(int))}} | one block | garbage |
+| {{calloc(n,sizeof(int))}} | n blocks | all zero |
+| {{realloc(p,newSize)}} | resize a block | old values kept |
+| {{free(p)}} | release heap memory | none |
+- **Memory leak:** malloc without free; memory stays locked.
+- **Dangling pointer:** points to freed memory. Fix: {{free(p); p = NULL;}}
+- Check {{if (p == NULL)}} after malloc. For realloc use a temporary pointer so the old block is not lost if it fails.
+Static: fast but may waste space. Dynamic: flexible but the programmer must free it.`],
+["Algorithm analysis",`
+**Algorithm** (1 mark): a finite sequence of clear steps that solves a problem. Five properties: input (0 or more), output (at least 1), definiteness, finiteness, effectiveness.
+**Time complexity** = number of basic steps as a function of n. **Space complexity** = input + extra memory + recursion stack.
+| Notation | Meaning | Condition |
+| O(g) Big-O | upper bound, used for worst case | f ≤ c·g |
+| Ω(g) Omega | lower bound, used for best case | f ≥ c·g |
+| Θ(g) Theta | tight bound, exact growth | c₁g ≤ f ≤ c₂g |
+Strictly, O, Ω, Θ are bounds and best/average/worst are cases. In answers write both: "worst case, O(n)".
+Growth order: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ).
+Linear search: best 1 comparison O(1); average about n/2, O(n); worst n, O(n).
++ Amortized analysis (dynamic array example)
+Average cost per operation over a long sequence, even if a few operations are costly (one big bill spread over 30 days).
+Array doubles when full. 16 inserts = 16 writes + (1+2+4+8) = 15 copies = 31 steps. 31/16 ≈ 1.94, so O(1) per insert. For 32 inserts: 32 + 31 = 63, and 63/32 ≈ 1.97.`],
+["Case studies of performance",`
+- **Search,** n = 100,000: linear up to 100,000 comparisons; binary at most ⌊log₂n⌋+1 = 17.
+- **Sort,** n = 10,000: n² = 100,000,000 steps vs n log₂n ≈ 132,877 steps (about 750 times fewer, ignoring constants; bubble sort's exact count is n(n−1)/2 ≈ 50,000,000 comparisons).
+- **Time vs space, Fibonacci n = 30:** plain recursion makes 2,692,537 calls, O(2ⁿ). Memoization (store results in an array) makes only 59 calls, O(n) time, at the cost of O(n) memory. Like a browser cache.`],
+["Abstract Data Type (ADT)",`
+**ADT** (1 mark): a logical description of a data type and its operations that hides how they are implemented (TV remote, ATM).
+| | ADT | Data structure |
+| Focus | what operations do | how it is coded in memory |
+| Language | independent | written in a language, e.g. C |
+| Example | Stack ADT (LIFO) | array stack or linked stack |
+Examples: List (insert, delete, get), Stack (push, pop, peek, isEmpty), Queue (enqueue, dequeue, front, isEmpty). Benefits: abstraction, modularity, flexibility (swap array stack for linked stack without breaking users), reuse.`]],
+q:[["Which statement about calloc(5, sizeof(int)) and malloc(5*sizeof(int)) is correct?",["Both return zero-filled memory","calloc zero-fills, malloc leaves garbage","malloc zero-fills, calloc leaves garbage","Both allocate on the stack"],1,"calloc sets every byte to zero; malloc gives uninitialised (garbage) memory."],["A pointer is used after free(p) without setting p = NULL. This is a:",["Memory leak","Stack overflow","Dangling pointer","Static allocation"],2,"The pointer still holds the address of memory that has been released."],["A dynamic array doubles when full. Total steps (writes + copies) for 8 inserts, starting from size 1?",["8","15","16","28"],1,"8 writes + copies at the doublings (1+2+4 = 7) = 15, about 1.9 per insert."],["Which list is in correct order from slowest-growing to fastest-growing?",["O(n) < O(log n) < O(n²)","O(log n) < O(n) < O(n log n) < O(n²)","O(n²) < O(n log n) < O(n)","O(1) < O(n²) < O(n)"],1,"log n < n < n log n < n² for large n."],["Which statement about an ADT is NOT true?",["It lists operations without implementation","A stack ADT can use an array or a linked list","It is tied to one programming language such as C","It hides how the data is stored"],2,"An ADT is language-independent; a data structure is the coded version."],["What does memoization of Fibonacci trade?",["Extra O(n) memory for time reduced from O(2ⁿ) to O(n)","Less memory for more time","Correctness for speed","The recursion stack for a heap"],0,"Stored results avoid repeated calls: 59 calls instead of 2,692,537 for n = 30."]]},
+{id:"u2",n:"Unit 2",t:"Array and Linked List",c:"#0a7d57",k:[
+["Arrays: definition, declaration, address",`
+**Array** (1 mark): same-type elements in contiguous memory, accessed by index. C index starts at 0 because the index is the offset from the first element. Access is O(1); C does not check bounds.
+{{int a[5];}} declaration only. {{int a[5]={10,20};}} rest become 0. {{int a[]={1,2,3};}} size 3. Note: a local array without values holds garbage; a global or static one starts at 0.
+**Address of A[i] = Base + (i − LB) × size.** Elements = UB − LB + 1.
+- A[10] at 2000, int 4 bytes: A[6] = 2000 + 6×4 = **2024**.
+- A[10..20] at 500, 2 bytes: A[15] = 500 + 5×2 = **510**; 11 elements.
+Advantages: O(1) access, fast traversal. Limits: fixed size, O(n) insert/delete, one data type.`],
+["Array operations",`
+Traversal O(n). **Insertion at pos:** check overflow, shift a[n-1]…a[pos] right, set a[pos], n++. Shifts = **n − pos**. **Deletion at pos:** check underflow, shift left, n--. Shifts = **n − 1 − pos**.
+Insert 25 at index 2 of {10,20,30,40,50} gives {10,20,25,30,40,50} (3 shifts).
+~ for (i = n-1; i >= pos; i--) a[i+1] = a[i];   /* insert */
+~ a[pos] = value; n++;
+~ for (i = pos; i < n-1; i++) a[i] = a[i+1];   /* delete */
+~ n--;
+Search: linear O(n) on any array; binary O(log n) on sorted array.`],
+["2D and 3D arrays: address formulas",`
+{{int A[3][4];}} = 3 rows, 4 columns. C stores **row-major**; FORTRAN uses column-major. For an m × n array (0-based):
+| Order | Address of A[i][j] |
+| Row-major | Base + (i×n + j) × size |
+| Column-major | Base + (j×m + i) × size |
+| 3D row-major A[P][R][C] | Base + (i×R×C + j×C + k) × size |
+- A[3][4] at 1000, int: A[2][1] row-major = 1000 + (2×4+1)×4 = **1036**; column-major = 1000 + (1×3+2)×4 = **1020**.
+- A[2][3][4] at 2000: A[1][2][3] = 2000 + (12+8+3)×4 = **2092**.
++ General lower bounds (A[L1..U1][L2..U2])
+Row-major: Base + [(i−L1)×(U2−L2+1) + (j−L2)] × size. Column-major: Base + [(j−L2)×(U1−L1+1) + (i−L1)] × size.
+Example: A[1..3][1..4], base 1000, 4 bytes, A[2][3]: row-major = 1000 + (1×4+2)×4 = **1024**; column-major = 1000 + (2×3+1)×4 = **1028**.`],
+["Applications: matrices and strings",`
+- **Addition:** C[i][j]=A[i][j]+B[i][j], same order, O(mn). **Transpose:** B[j][i]=A[i][j]. **Multiplication:** C[i][j]=Σ A[i][k]·B[k][j]; needs columns of A = rows of B; m×n times n×p gives m×p, O(mnp), O(n³) for square.
+- Example: [[1,2],[3,4]] × [[2,0],[1,3]] = [[4,6],[10,12]].
+- **String** = char array ending with {{'\\0'}}. "madam": strlen 5, size 6 bytes. Functions: strlen, strcpy(d,s), strcmp(a,b) (0 if equal), strcat(d,s).`],
+["Linked list: definition and types",`
+**Linked list** (1 mark): linear dynamic structure of nodes; each node holds data and a pointer to the next. {{head}} points to the first node; the last node's next is NULL.
+~ struct Node { int data; struct Node *next; };
+- **Singly:** one link, forward only. **Doubly:** prev and next (browser back/forward). **Circular:** last points to first (Ludo turns, round-robin). **Circular doubly:** both.
+| | Array | Linked list |
+| Memory | contiguous | scattered |
+| Size | fixed | dynamic |
+| Access | O(1) direct | O(n) sequential |
+| Insert/delete | O(n) shifting | O(1) at head |
+| Extra memory | none | pointer per node |`],
+["Linked list operations",`
+- **Create node:** malloc, check NULL, set data, next = NULL.
+- **Traverse:** {{p = head; while (p != NULL) { ...; p = p->next; } }} Never move head itself.
+- **Insert at beginning O(1):** {{new->next = head; head = new;}}
+- **Insert after p:** {{new->next = p->next;}} FIRST, then {{p->next = new;}}
+- **Delete:** keep prev behind p; {{prev->next = p->next; free(p);}} (if prev is NULL, head = p->next).
+- **Reverse O(n), O(1) space:** three pointers prev, cur, next.
+- **Merge sorted lists O(m+n):** attach the smaller front node to tail; attach the leftover list at the end.
+~ while (cur != NULL) {
+~   next = cur->next;  /* save rest   */
+~   cur->next = prev;  /* reverse link */
+~   prev = cur;        /* move prev    */
+~   cur = next;        /* move cur     */
+~ }  return prev;      /* new head     */
+Merge {3,7,11} and {1,8,9,12}: 1,3,7,8,9,11,12 with 6 comparisons.`]],
+q:[["int A[3][4] starts at 1000 with 4-byte int. Column-major address of A[2][1]:",["1036","1020","1024","1016"],1,"1000 + (j×m + i)×4 = 1000 + (1×3 + 2)×4 = 1020."],["Deleting the element at index 3 from an array of 10 elements needs how many shifts?",["7","6","3","9"],1,"n − 1 − pos = 10 − 1 − 3 = 6."],["A[10..20] starts at 500 with 2 bytes per element. Address of A[17]:",["514","517","512","534"],0,"500 + (17 − 10)×2 = 514."],["Correct loop body to reverse a singly linked list:",["next = cur->next; cur->next = prev; prev = cur; cur = next;","cur->next = prev; next = cur->next; prev = cur; cur = next;","prev = cur; cur->next = prev; next = cur->next; cur = next;","cur = next; cur->next = prev; prev = cur; next = cur->next;"],0,"Save the rest of the list first, otherwise reversing the link loses it."],["A is 2×3 and B is 3×4. How many scalar multiplications does A×B need?",["12","24","14","9"],1,"Result is 2×4 = 8 elements, each needs 3 multiplications: 24."],["Which operation is O(1) on a singly list (head known) but O(n) on an array?",["Access the i-th element","Insert at the beginning","Search for a key","Find the minimum"],1,"Insert at head only relinks pointers; an array must shift every element."]]},
+{id:"u3",n:"Unit 3",t:"Stack and Queue",c:"#c2410c",k:[
+["Stack",`
+**Stack** (1 mark): insertion and deletion at one end (top); LIFO. Terms: push, pop, peek, overflow (push on full), underflow (pop on empty). Uses: recursion, expression conversion, brackets, undo, backtracking.
+- **Array stack:** {{top = -1}} empty; full when {{top == MAX-1}}; push {{stack[++top] = x}}; pop {{return stack[top--]}}. All O(1).
+- **Linked stack:** head is the top; push at head, pop from head; no overflow until memory ends.`],
+["Notations and precedence",`
+| Notation | Position | Example |
+| Infix | between operands | A + B |
+| Prefix (Polish) | before | + A B |
+| Postfix (Reverse Polish) | after | A B + |
+Precedence high to low: **^** (right to left), then **\* /**, then **+ −** (left to right). Prefix and postfix need no brackets.`],
+["Infix to postfix",`
+Scan left to right: operand to output; "(" push; ")" pop to output until "(" and discard it; operator: pop while top has higher precedence, or equal (but for ^ only strictly higher), then push. At the end pop all.
+"(" is never popped by an operator, only by ")". Right-to-left case: A^B^C gives **ABC^^**. Also (A+B)*C−D gives AB+C*D−.
++ Dry run: A + B * C − D / E
+| Symbol | Stack | Output |
+| A | | A |
+| + | + | A |
+| B | + | AB |
+| * | + * | AB |
+| C | + * | ABC |
+| − | − | ABC*+ (pop * and +) |
+| D | − | ABC*+D |
+| / | − / | ABC*+D |
+| E | − / | ABC*+DE |
+| end | | ABC*+DE/− |`],
+["Infix to prefix (with the ^ correction)",`
+Reverse the infix, swap ( and ), convert to postfix, reverse the result.
+In step 3 pop only **strictly higher** precedence for + − * /. For **^** also pop an equal ^, because reversing flips its associativity.
+- A*(B+C)/D gives **/\*A+BCD**
+- A−B−C gives **−−ABC**
+- A^B^C gives **^A^BC** (= A^(B^C)). Using the strict rule for ^ too would give ^^ABC, which is wrong.
+Your teacher's program does not handle ^ in prefix conversion; the rule above fixes it.`],
+["All six conversions (A + B * C − D / E)",`
+| From → To | Scan | Rule | Result |
+| Infix → Postfix | L→R | operator stack | ABC*+DE/− |
+| Infix → Prefix | reverse trick | see above | −+A*BC/DE |
+| Postfix → Infix | L→R | pop b, then a; push (a op b) | ((A+(B*C))−(D/E)) |
+| Prefix → Infix | R→L | pop a, then b; push (a op b) | ((A+(B*C))−(D/E)) |
+| Postfix → Prefix | L→R | pop b, a; push op a b | −+A*BC/DE |
+| Prefix → Postfix | R→L | pop a, b; push a b op | ABC*+DE/− |
+Memory trick: in postfix the first popped value is the right operand b. In prefix (scanned right to left) the first popped is the left operand a.`],
+["Evaluation, brackets, recursion",`
+**Postfix:** scan left to right; operand push; operator pop b, pop a, push a op b. Example {{2 3 1 * + 9 −}}: 3×1=3, 2+3=5, 5−9 = **−4**.
+**Prefix:** scan right to left; first popped is a. Example {{− + 7 * 4 5 + 2 0}}: 4×5=20, 7+20=27, 2+0=2, 27−2 = **25**.
+**Balanced brackets:** push openers; a closer pops and must match; stack must be empty at the end. {{[(a+b])}} is not balanced.
+**Recursion:** each call is a stack frame (variables + return address). fact(3) pushes fact(3), fact(2), fact(1), fact(0), then returns 1, 1, 2, 6 in reverse order. Too deep recursion causes stack overflow.`],
+["Queue and types",`
+**Queue** (1 mark): insert at rear, delete at front; FIFO. Uses: CPU scheduling, printer spooling, buffers, BFS.
+- **Linear queue:** front=0, rear=-1; empty when front > rear; full when rear == MAX-1. Freed front cells are never reused.
+- **Circular queue:** wraps with %. **Deque:** both ends. **Priority queue:** highest priority first.
+| | Stack | Queue |
+| Order | LIFO | FIFO |
+| Open ends | one (top) | two (front, rear) |
+| Operations | push, pop | enqueue, dequeue |`],
+["Circular queue and linked queue",`
+Empty: {{front == -1}}. Full: {{(rear+1) % MAX == front}}. Count = (rear − front + MAX) % MAX + 1. Enqueue and dequeue are O(1).
+~ void enqueue(int x){ if ((rear+1)%MAX==front) return;   /* full */
+~   if (front==-1) front=0;
+~   rear=(rear+1)%MAX;  q[rear]=x; }
+~ int dequeue(void){ int x=q[front];
+~   if (front==rear) front=rear=-1; else front=(front+1)%MAX;
+~   return x; }
+Trace, MAX = 5: enqueue 10..50, dequeue twice, enqueue 60 and 70: queue is 30 40 50 60 70 with front=2, rear=1; enqueue 80 fails (full).
+**Linked queue:** enqueue {{rear->next = n; rear = n;}} (if rear is NULL, front = rear = n). Dequeue: save front, move front, free; if front becomes NULL set rear = NULL.`]],
+q:[["Postfix form of (A+B)*C−D:",["AB+C*D−","AB+CD*−","ABC*+D−","AB+C*−D"],0,"Brackets first: AB+, then *C, then −D."],["Value of postfix 5 6 2 + * 12 4 / −:",["34","37","41","43"],1,"6+2 = 8; 5×8 = 40; 12/4 = 3; 40−3 = 37."],["Prefix form of A−B−C:",["−A−BC","−−ABC","ABC−−","−ABC−"],1,"Subtraction is left-associative: (A−B)−C gives −−ABC."],["Circular queue with MAX = 6, front = 4, rear = 1 holds how many elements?",["3","4","5","2"],1,"(1 − 4 + 6) % 6 + 1 = 4 (indexes 4, 5, 0, 1)."],["Push 1, 2, 3; pop; push 4; pop; pop. What does the next pop return?",["1","2","3","4"],0,"Pops return 3, 4, 2. Only 1 is left."],["Which string has balanced brackets?",["{[(a+b)]*c}","{[(a+b])*c}","((a+b)*c","(a+b))*(c"],0,"Every closer matches the most recent opener and the stack ends empty."]]},
+{id:"u4",n:"Unit 4",t:"Sorting",c:"#a21caf",k:[
+["Sorting: meaning and classes",`
+**Sorting** (1 mark): arranging elements in ascending or descending order. Helps searching, finding duplicates, reports.
+- **Internal** (fits in RAM) vs **external** (disk, chunks; merge-based).
+- **Stable:** equal elements keep original order (Emma 80 stays before Jack 80). **In-place:** O(1) extra space. **Adaptive:** faster on nearly sorted input.
+- Simple O(n²): bubble, selection, insertion. Divide and conquer O(n log n): merge, quick.`],
+["Bubble sort",`
+Compare adjacent pairs, swap if wrong order; after pass k the last k elements are fixed. Stop early if a pass has no swap.
+~ for i=0..n-2: swapped=false
+~   for j=0..n-2-i: if a[j]>a[j+1] swap, swapped=true
+~   if !swapped break
+Time: best O(n), average/worst O(n²) with n(n−1)/2 comparisons. Space O(1). Stable, adaptive. Swaps = number of inversions.
++ Dry run {64,25,12,22,11}
+Pass 1: 25 12 22 11 [64]. Pass 2: 12 22 11 [25 64]. Pass 3: 12 11 [22 25 64]. Pass 4: [11 12 22 25 64]. Total 10 comparisons, 9 swaps.`],
+["Selection sort",`
+Each pass picks the minimum of the unsorted part and swaps it to the front. Always n(n−1)/2 comparisons, so O(n²) in every case; at most n−1 swaps. In-place, **not stable**, not adaptive.
+Why unstable: {4a, 4b, 2}: pass 1 swaps 2 with 4a, giving {2, 4b, 4a}. The equal keys changed order.
++ Dry run {64,25,12,22,11}
+11 25 12 22 64, then 11 12 25 22 64, then 11 12 22 25 64, then no swap for 25. 10 comparisons, 3 swaps.`],
+["Insertion sort",`
+Take key = a[i]; shift larger elements of the sorted left part right; drop key into the gap (like sorting playing cards).
+~ for i=1..n-1: key=a[i]; j=i-1
+~   while j>=0 and a[j]>key: a[j+1]=a[j]; j--
+~   a[j+1]=key
+Best O(n) (sorted: n−1 comparisons, no shifts); average and worst O(n²); space O(1). Stable, adaptive. Shifts = inversions.
++ Dry run {12,11,13,5,6}
+11 12 13 5 6; no shift for 13; 5 11 12 13 6; 5 6 11 12 13. 9 comparisons, 7 shifts.`],
+["Merge sort",`
+Divide into halves until size 1, then merge sorted halves. Use {{<=}} in merge to stay stable.
+~ mergeSort(a,l,r): if l<r: m=l+(r-l)/2
+~   mergeSort(a,l,m); mergeSort(a,m+1,r); merge(a,l,m,r)
+T(n) = 2T(n/2) + n: log₂n levels, about n work per level, so **O(n log n) in best, average and worst**. Space O(n). Stable, not in-place, not adaptive.
+Merge sort of {8,3,5,1}: [8 3] [5 1] → [8] [3] [5] [1] → [3 8] [1 5] → [1 3 5 8].
+Code fix: the class program uses {{int L[20], R[20];}}, which overflows for 41 or more elements. Use {{malloc(n1*sizeof(int))}} and {{malloc(n2*sizeof(int))}}, then free both.`],
+["Quick sort",`
+Pick a pivot, partition so smaller elements are left and larger right; the pivot is now in its final place; sort both sides recursively. Lomuto partition (pivot = last):
+~ pivot=a[high]; i=low-1
+~ for j=low..high-1: if a[j]<pivot: i++; swap(a[i],a[j])
+~ swap(a[i+1],a[high]); return i+1
++ Dry run {10,80,30,90,40,50,70}
+Pivot 70: after scan 10 30 40 50 80 90 70; pivot placed: 10 30 40 50 **70** 90 80 (index 4). Then sort {10,30,40,50} and {90,80}.
++ Complexity derivation
+Best/average: balanced splits, T(n) = 2T(n/2) + n = O(n log n). Worst (pivot always smallest or largest, e.g. sorted input with last pivot): T(n) = T(n−1) + n, which sums to n(n−1)/2 comparisons = O(n²). Fix: random or median-of-three pivot. Space O(log n) average, O(n) worst. In-place, **not stable**. Fastest in practice (cache friendly).`],
+["Comparison of all five",`
+| Sort | Best | Average | Worst | Space | Stable |
+| Bubble | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) | No |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes |
+| Quick | O(n log n) | O(n log n) | O(n²) | O(log n) | No |
+- Small or nearly sorted data: insertion. Guaranteed speed and stability: merge. Fastest on average in memory: quick. Costly writes: selection.
+- n = 1000: n² is about 1,000,000 but n log₂n is about 9,966 (100 times fewer).`]],
+q:[["Which pair contains only stable sorting algorithms?",["Bubble and Merge","Selection and Quick","Quick and Merge","Selection and Insertion"],0,"Selection and quick sort can reorder equal keys."],["Bubble sort on {5,1,4,2,8} makes how many swaps?",["3","4","5","6"],1,"Swaps = inversions: (5,1), (5,4), (5,2), (4,2)."],["Insertion sort on an already sorted array of n elements makes how many comparisons?",["n − 1","n(n − 1)/2","n log n","n²"],0,"Each key is compared once with its left neighbour and no shifts occur."],["Quick sort with last-element pivot on an already sorted array runs in:",["O(n log n)","O(n²)","O(n)","O(log n)"],1,"The pivot is the largest, so one side is empty at every step."],["Approximately how many steps does merge sort need for n = 1024 (n log₂n)?",["1,024","10,240","1,048,576","5,120"],1,"log₂1024 = 10 levels, each doing about 1024 work."],["Why does merge sort need O(n) extra space while quick sort needs only O(log n)?",["Merge uses temporary arrays; quick partitions in place and only uses the recursion stack","Quick sort uses a heap","Merge sort is not recursive","Both need O(n)"],0,"Merging needs a place to copy halves; partitioning swaps within the array."]]},
+{id:"u5",n:"Unit 5",t:"Searching",c:"#0e7490",k:[
+["Searching and linear search",`
+**Searching** (1 mark): finding the location of a key in data; successful returns the index, unsuccessful returns −1. Cost is counted in comparisons.
+**Linear search:** check one by one from index 0. Works on sorted or unsorted data, arrays and linked lists.
+~ for i=0..n-1: if a[i]==key return i
+~ return -1
+Best 1 comparison O(1). Average (n+1)/2, O(n). Worst n, O(n). Space O(1).
+Average derivation: (1+2+…+n)/n = (n+1)/2. With probability p of success: p(n+1)/2 + (1−p)n; n=100, p=0.5 gives 75.25.
+Trace: key 60 in {70,85,90,60,75}: found at index 3 after 4 comparisons.`],
+["Binary search",`
+**Needs a sorted array with direct index access.** Compare key with mid; smaller means go left (high = mid−1), larger means go right (low = mid+1); stop when found or low > high.
+~ low=0; high=n-1;
+~ while (low <= high) { mid = low + (high-low)/2;
+~   if (a[mid]==key) return mid;
+~   else if (a[mid]<key) low=mid+1; else high=mid-1; }
+~ return -1;
+Recursive version has the same logic but uses O(log n) stack space; iterative uses O(1).
++ Trace: 70 in {10..90} (9 elements)
+low 0, high 8, mid 4 (50 < 70) → low 5. mid 6 (70) found at index 6 in 2 comparisons.
++ Trace: 35 (not found)
+mid 4 (50) left; mid 1 (20) right; mid 2 (30) right; mid 3 (40) left; low 3 > high 2: not found after 4 comparisons.`],
+["Binary search complexity and decision tree",`
+T(n) = T(n/2) + 1. After k steps n/2ᵏ = 1, so k = log₂n and the time is **O(log n)**. Maximum comparisons = **⌊log₂n⌋ + 1**.
+| n | 7 | 15 | 64 | 1,000 | 1,000,000 | 1,000,000,000 |
+| max comparisons | 3 | 4 | 7 | 10 | 20 | 30 |
+Decision tree for n = 7: root a[3]; children a[1], a[5]; leaves a[0], a[2], a[4], a[6]. Height 3, so at most 3 comparisons. A successful search ends at one of n nodes; an unsuccessful one at one of n+1 external gaps. Average for n = 7 is 17/7 ≈ 2.43. Doubling n adds only one comparison.
+Duplicates: it may return any matching position. Not practical on linked lists (reaching the middle costs O(n)).`],
+["Linear vs binary, and break-even",`
+| | Linear | Binary |
+| Data | sorted or unsorted | must be sorted |
+| Best / average / worst | O(1) / O(n) / O(n) | O(1) / O(log n) / O(log n) |
+| Space | O(1) | O(1) iterative, O(log n) recursive |
+| Works on | arrays, linked lists | arrays only |
+| Best for | small, unsorted, one search | large sorted, many searches |
+n = 1,000,000: linear up to 1,000,000 comparisons; binary at most 20.
+**Break-even:** n = 1,000 unsorted, q searches. Linear: 500q. Sort once (about n log₂n = 10,000) plus binary: 10,000 + 10q. Equal when 490q = 10,000, so q ≈ 20.4. Search more than about 21 times: sort once, then binary search. Fewer: use linear search.`]],
+q:[["Maximum comparisons of binary search for n = 1,000,000:",["20","500","1,000","100,000"],0,"⌊log₂ 1,000,000⌋ + 1 = 19 + 1 = 20."],["Binary search for 35 in {10,20,30,40,50,60,70,80,90}: comparisons before concluding it is absent?",["3","4","5","9"],1,"mid values 50, 20, 30, 40, then low > high: 4 comparisons."],["Why is binary search impractical on a linked list?",["The list is unsorted","Reaching the middle node costs O(n)","It uses too much memory","It needs recursion"],1,"No direct index access."],["Linear search, n = 100, probability of success 0.5: expected comparisons?",["50.5","75.25","100","62.5"],1,"0.5×(101/2) + 0.5×100 = 75.25."],["n = 1,000 unsorted, sorting costs about 10,000 steps. Roughly how many searches before sort + binary search beats linear?",["About 5","About 21","About 100","About 500"],1,"500q = 10,000 + 10q gives q ≈ 20.4."],["Binary search on 1,000,000 vs 2,000,000 elements: extra worst-case comparisons?",["1","2","1,000,000","10"],0,"Doubling n adds one level: log₂ increases by 1."]]}
+];
+const R=[
+["Your exam plan (40 marks, 3 hours)",`
+| Part | Questions | Marks | Suggested time |
+| A: very short, no choice | all 5 | 5 × 1 = 5 | 15 min |
+| B: short, any 4 of 6 | 4 | 4 × 3.5 = 14 | 60 min |
+| C: long, any 3 of 5 | 3 | 3 × 7 = 21 | 90 min |
+Total 5 + 14 + 21 = 40. That leaves about 15 minutes to check.
+- **Part A:** one precise sentence or one value each (a definition, a formula result such as the maximum comparisons for n = 1,000). Learn the 1-mark definitions below.
+- **Part B:** about 4 clear points, a small table or one example. Good picks: array vs linked list, stack vs queue, linear vs binary search, static vs dynamic, one dry run, one numerical.
+- **Part C:** algorithm + dry run or diagram + code or complexity. Be ready with at least 4 of: infix to postfix with trace, merge or quick sort with derivation, binary vs linear search, linked list operations with code, memory allocation, circular queue.
+- Because you get a choice, prepare at least 5 short topics and 4 long ones. Traces and diagrams earn marks.
+This plan is based on the pattern you gave me; check it against your teacher's sample paper.`],
+["1-mark definitions",`
+- **Data structure:** a way of organising and storing data so it can be accessed and modified efficiently.
+- **ADT:** a logical description of data and operations that hides implementation.
+- **Algorithm:** a finite sequence of clear steps that solves a problem.
+- **Amortized analysis:** average cost per operation over a sequence when occasional operations are expensive.
+- **Memory leak:** heap memory that is never freed. **Dangling pointer:** points to memory already freed.
+- **Array:** fixed-size, same-type elements in contiguous memory. **Linked list:** nodes with data and a next pointer.
+- **Stack:** LIFO, push and pop at top. **Queue:** FIFO, enqueue at rear, dequeue at front.
+- **Stable sort:** keeps the order of equal elements. **In-place sort:** O(1) extra space.
+- **Searching:** finding the position of a key in data.
+- **Big-O:** an upper bound on running time (worst case). **Omega:** lower bound. **Theta:** tight bound.
+- **Time complexity:** number of basic steps as a function of n. **Space complexity:** total memory an algorithm needs.
+- **Linear data structure:** elements in sequence (array, list, stack, queue). **Non-linear:** hierarchy or network (tree, graph).
+- **Static structure:** fixed size at compile time. **Dynamic structure:** size changes at run time (heap).
+- **Overflow:** insert into a full structure. **Underflow:** delete from an empty one.
+- **Recursion:** a function calling itself; each call uses a stack frame. **Memoization:** storing computed results to avoid recomputing.
+- **Circular queue:** last position joins the first so freed cells are reused. **Deque:** insert and delete at both ends. **Priority queue:** highest priority leaves first.
+- **Pivot:** the element quick sort partitions around. **Inversion:** a pair out of order.
+- **Linear search:** check elements one by one. **Binary search:** repeatedly halve a sorted range.
+- **Matrix transpose:** rows become columns, B[j][i] = A[i][j]. **String in C:** char array ending in the null character.`],
+["Master formulas",`
+| Topic | Formula |
+| 1D address | Base + (i − LB) × size |
+| 2D row-major | Base + (i×n + j) × size |
+| 2D column-major | Base + (j×m + i) × size |
+| 3D row-major | Base + (i×R×C + j×C + k) × size |
+| Array shifts | insert n − pos; delete n − 1 − pos |
+| Circular queue | rear = (rear+1) % MAX; full: (rear+1)%MAX == front |
+| Bubble/selection comparisons | n(n−1)/2 |
+| Linear search average | (n+1)/2 |
+| Binary search maximum | ⌊log₂n⌋ + 1 |
+| Safe midpoint | mid = low + (high − low)/2 |`],
+["Common mistakes",`
+- Moving head while traversing a list. Use a temporary pointer.
+- Linking p->next before new->next in insertion.
+- Forgetting free(), or using a pointer after free.
+- Postfix: first popped is the right operand. Prefix: first popped is the left operand.
+- Forgetting the null byte: "India" has strlen 5 but needs 6 bytes.
+- Using binary search on unsorted data or a linked list.
+- Writing A^B^C → ABC^^ wrongly as AB^C^.
+- Calling selection sort stable.`],
+["Likely long questions (7 marks)",`
+- Memory allocation (static and dynamic) with C layout, functions and code.
+- Infix to postfix algorithm; trace A + B * C − D / E.
+- Merge sort or quick sort: algorithm, code, dry run, complexity derivation.
+- Compare all five sorting algorithms.
+- Derive binary search O(log n) and compare with linear search.
+- Array vs linked list; circular vs linear queue; all six expression conversions.
+- C programs: array insert/delete; linked list insert, delete, reverse, merge; array and linked stack; circular queue; infix to postfix with evaluation; bubble, insertion, merge, quick; binary search iterative and recursive.`]];
+const L=[
+["Part B: 3.5-mark differences (quick tables)",`
+| Linear | Non-linear |
+| sequential, one loop visits all | hierarchy or network, special traversal |
+| array, list, stack, queue | tree, graph |
+
+| Static structure | Dynamic structure |
+| fixed size, compile time | grows or shrinks at run time |
+| memory may be wasted | allocated on demand from heap |
+
+| malloc | calloc |
+| one block, garbage values | n blocks, zero-filled |
+
+| Array stack | Linked stack |
+| fixed size, overflow possible | dynamic, no overflow |
+| no extra pointer memory | pointer per node |
+
+| Linear queue | Circular queue |
+| freed front cells never reused | wraps around with %, reuses cells |
+| full when rear == MAX-1 | full when (rear+1)%MAX == front |
+
+| Singly list | Doubly list |
+| next only, forward traversal | prev and next, both directions |
+
+| Merge sort | Quick sort |
+| O(n log n) always, stable | O(n²) worst, unstable |
+| O(n) extra space | in-place, O(log n) stack |
+
+| Bubble | Selection | Insertion |
+| adjacent swaps | min swapped to front | shift and insert |
+| best O(n), stable | always O(n²), unstable | best O(n), stable |
+For 3.5 marks write 4 clear points of difference, each as a short line, with one example.`],
+["Memory allocation: complete answer",`
+**Definition.** Memory allocation is reserving a part of RAM for the variables and data of a program.
+~ High address
+~ | STACK (grows down): locals, function calls |
+~ | free space                                 |
+~ | HEAP (grows up): malloc, calloc, realloc    |
+~ | GLOBAL / STATIC data                       |
+~ | PROGRAM CODE (text)                        |
+~ Low address
+| | Static | Dynamic |
+| When | compile time | run time |
+| Where | stack or global area | heap |
+| Size | fixed, cannot grow | can grow or shrink |
+| Release | automatic | programmer calls free() |
+| Example | int a[10]; (40 bytes) | malloc(10*sizeof(int)) |
+~ int *a = malloc(5 * sizeof(int));        /* garbage values */
+~ if (a == NULL) return 1;                  /* always check   */
+~ int *t = realloc(a, 8 * sizeof(int));     /* resize to 8    */
+~ if (t == NULL) { free(a); return 1; }
+~ a = t;
+~ int *z = calloc(5, sizeof(int));          /* five zeros     */
+~ free(a); a = NULL; free(z); z = NULL;     /* avoid dangling */
+Bugs: **memory leak** (no free) and **dangling pointer** (use after free; set p = NULL). Advantages of dynamic allocation: no wasted space, size decided at run time, needed for linked lists, trees and dynamic stacks.`],
+["Linked list: complete answer with code",`
+**Definition.** A linear dynamic structure of nodes; each node holds data and the address of the next node. head points to the first node and the last next is NULL.
+~ head -> [10|*] -> [20|*] -> [30|NULL]
+~ struct Node { int data; struct Node *next; };
+~ struct Node *newNode(int v) {
+~   struct Node *n = malloc(sizeof *n);
+~   if (n == NULL) exit(1);
+~   n->data = v; n->next = NULL; return n; }
+~ struct Node *insertBegin(struct Node *h, int v) {
+~   struct Node *n = newNode(v); n->next = h; return n; }
+~ struct Node *insertEnd(struct Node *h, int v) {
+~   struct Node *n = newNode(v); if (h == NULL) return n;
+~   struct Node *p = h; while (p->next) p = p->next;
+~   p->next = n; return h; }
+~ struct Node *deleteValue(struct Node *h, int key) {
+~   struct Node *p = h, *prev = NULL;
+~   while (p && p->data != key) { prev = p; p = p->next; }
+~   if (p == NULL) return h;
+~   if (prev == NULL) h = p->next; else prev->next = p->next;
+~   free(p); return h; }
+~ struct Node *reverse(struct Node *h) {
+~   struct Node *prev = NULL, *cur = h, *next;
+~   while (cur) { next = cur->next; cur->next = prev; prev = cur; cur = next; }
+~   return prev; }
+~ struct Node *mergeSorted(struct Node *a, struct Node *b) {
+~   struct Node d, *t = &d; d.next = NULL;
+~   while (a && b) {
+~     if (a->data <= b->data) { t->next = a; a = a->next; }
+~     else { t->next = b; b = b->next; }
+~     t = t->next; }
+~   t->next = a ? a : b; return d.next; }
+| Operation | Time |
+| insert at beginning | O(1) |
+| insert at end | O(n) |
+| delete a value | O(n) search, O(1) unlink |
+| reverse | O(n), O(1) space |
+| merge two sorted lists | O(m+n) |
+Example: 10 -> 20 -> 30, delete 20 gives 10 -> 30; reverse gives 30 -> 10.`],
+["Stack with array and linked list: code",`
+**Definition.** LIFO structure; insert and delete only at the top.
+~ #define MAX 5
+~ int stack[MAX], top = -1;
+~ void push(int x) { if (top == MAX-1) { puts("Overflow"); return; } stack[++top] = x; }
+~ int pop(void) { if (top == -1) { puts("Underflow"); return -1; } return stack[top--]; }
+~ int peek(void) { return top == -1 ? -1 : stack[top]; }
+Linked version (head is the top):
+~ struct Node { int data; struct Node *next; } *top = NULL;
+~ void push(int x) {
+~   struct Node *n = malloc(sizeof *n);
+~   n->data = x; n->next = top; top = n; }
+~ int pop(void) {
+~   if (top == NULL) { puts("Underflow"); return -1; }
+~   struct Node *t = top; int x = t->data;
+~   top = top->next; free(t); return x; }
+Trace: push 10, 20, 30; pop returns 30; peek gives 20. All operations O(1). Array stack has fixed size; linked stack grows until memory ends.`],
+["Infix to postfix: algorithm, trace and C program",`
+**Algorithm.** Scan left to right. Operand: output. "(": push. ")": pop to output until "(", discard it. Operator: pop while top has higher precedence (or equal, except for ^), then push. End: pop all.
+Trace for A + B * C - D / E is in Unit 3 (result ABC*+DE/-). Another: A * (B + C) / D gives ABC+*D/.
+~ char st[50]; int top = -1;
+~ int prec(char c) { return c=='^' ? 3 : (c=='*'||c=='/') ? 2 : (c=='+'||c=='-') ? 1 : 0; }
+~ void infixToPostfix(const char *in, char *out) {
+~   int k = 0; top = -1;
+~   for (int i = 0; in[i]; i++) {
+~     char c = in[i];
+~     if (isalnum((unsigned char)c)) out[k++] = c;
+~     else if (c == '(') st[++top] = c;
+~     else if (c == ')') {
+~       while (top >= 0 && st[top] != '(') out[k++] = st[top--];
+~       top--; }
+~     else {
+~       while (top >= 0 && st[top] != '(' &&
+~         (prec(st[top]) > prec(c) || (prec(st[top]) == prec(c) && c != '^')))
+~         out[k++] = st[top--];
+~       st[++top] = c; } }
+~   while (top >= 0) out[k++] = st[top--];
+~   out[k] = 0; }
+~ int evalPostfix(const char *p) {     /* single-digit operands */
+~   int s[50], t = -1;
+~   for (int i = 0; p[i]; i++) {
+~     if (isdigit((unsigned char)p[i])) s[++t] = p[i] - '0';
+~     else { int b = s[t--], a = s[t--];
+~       switch (p[i]) { case '+': s[++t] = a+b; break; case '-': s[++t] = a-b; break;
+~                       case '*': s[++t] = a*b; break; case '/': s[++t] = a/b; break; } } }
+~   return s[t]; }
+Example: 231*+9- evaluates to -4.`],
+["Circular queue: complete answer",`
+**Definition.** A queue whose last position is joined to the first using modulus, so freed cells are reused.
+~ [0][1][2][3][4]   MAX = 5, rear moves 4 -> 0 by (rear+1)%MAX
+Why better than a linear queue: after dequeues the freed front cells cannot be reused in a linear queue (it reports full when rear == MAX-1); a circular queue reuses them.
+~ #define MAX 5
+~ int q[MAX], front = -1, rear = -1;
+~ int isFull(void)  { return (rear + 1) % MAX == front; }
+~ int isEmpty(void) { return front == -1; }
+~ void enqueue(int x) {
+~   if (isFull()) { puts("Queue full"); return; }
+~   if (isEmpty()) front = 0;
+~   rear = (rear + 1) % MAX; q[rear] = x; }
+~ int dequeue(void) {
+~   if (isEmpty()) { puts("Queue empty"); return -1; }
+~   int x = q[front];
+~   if (front == rear) front = rear = -1;
+~   else front = (front + 1) % MAX;
+~   return x; }
+Trace: enqueue 10,20,30,40,50 (front=0, rear=4); dequeue twice (front=2); enqueue 60, 70 (rear=1): queue 30 40 50 60 70; enqueue 80 gives Queue full. Both operations are O(1).`],
+["Simple sorts: C code (bubble, selection, insertion)",`
+~ void bubbleSort(int a[], int n) {
+~   for (int i = 0; i < n-1; i++) { int sw = 0;
+~     for (int j = 0; j < n-1-i; j++)
+~       if (a[j] > a[j+1]) { int t = a[j]; a[j] = a[j+1]; a[j+1] = t; sw = 1; }
+~     if (!sw) break; } }
+~ void selectionSort(int a[], int n) {
+~   for (int i = 0; i < n-1; i++) { int m = i;
+~     for (int j = i+1; j < n; j++) if (a[j] < a[m]) m = j;
+~     if (m != i) { int t = a[i]; a[i] = a[m]; a[m] = t; } } }
+~ void insertionSort(int a[], int n) {
+~   for (int i = 1; i < n; i++) { int key = a[i], j = i-1;
+~     while (j >= 0 && a[j] > key) { a[j+1] = a[j]; j--; }
+~     a[j+1] = key; } }
+Complexities, stability and dry runs are in Unit 4.`],
+["Merge sort: complete answer",`
+**Definition.** Divide and conquer: split in halves, sort each half recursively, merge the sorted halves.
+~ [8 3 5 1]
+~ [8 3]   [5 1]
+~ [8][3]  [5][1]      divide
+~ [3 8]   [1 5]       merge
+~ [1 3 5 8]
+~ void merge(int a[], int l, int m, int r) {
+~   int n1 = m - l + 1, n2 = r - m;
+~   int *L = malloc(n1 * sizeof(int)), *R = malloc(n2 * sizeof(int));
+~   for (int i = 0; i < n1; i++) L[i] = a[l + i];
+~   for (int j = 0; j < n2; j++) R[j] = a[m + 1 + j];
+~   int i = 0, j = 0, k = l;
+~   while (i < n1 && j < n2) a[k++] = (L[i] <= R[j]) ? L[i++] : R[j++];
+~   while (i < n1) a[k++] = L[i++];
+~   while (j < n2) a[k++] = R[j++];
+~   free(L); free(R); }
+~ void mergeSort(int a[], int l, int r) {
+~   if (l < r) { int m = l + (r - l) / 2;
+~     mergeSort(a, l, m); mergeSort(a, m + 1, r); merge(a, l, m, r); } }
+Dry run {38,27,43,3,9,82,10}: merge a[0..1] = 27 38; a[2..3] = 3 43; a[0..3] = 3 27 38 43; a[4..5] = 9 82; a[4..6] = 9 10 82; a[0..6] = 3 9 10 27 38 43 82.
+**Time derivation.** T(n) = 2T(n/2) + n. Level 0 does n work; level 1 has 2 parts of n/2 = n; every level does n. The array halves log₂n times, so there are log₂n levels: total n log₂n, so **O(n log n)** in best, average and worst case.
+Space O(n). Stable, not in-place, not adaptive. Good for external sorting; guaranteed speed.`],
+["Quick sort: complete answer",`
+**Definition.** Divide and conquer: choose a pivot, partition so smaller elements are left and larger right (pivot now in final place), then sort both sides.
+~ int partition(int a[], int low, int high) {
+~   int pivot = a[high], i = low - 1;
+~   for (int j = low; j < high; j++)
+~     if (a[j] < pivot) { i++; int t = a[i]; a[i] = a[j]; a[j] = t; }
+~   int t = a[i+1]; a[i+1] = a[high]; a[high] = t;
+~   return i + 1; }
+~ void quickSort(int a[], int low, int high) {
+~   if (low < high) { int p = partition(a, low, high);
+~     quickSort(a, low, p - 1); quickSort(a, p + 1, high); } }
+Dry run {10,80,30,90,40,50,70}: pivot 70 gives 10 30 40 50 70 90 80 (index 4). Left {10,30,40,50}: pivots 50, 40, 30 are already in place. Right {90,80}: pivot 80 gives 80 90. Result 10 30 40 50 70 80 90.
+**Complexity.** Best and average: pivot splits evenly, T(n) = 2T(n/2) + n = O(n log n). Worst: pivot always smallest or largest (sorted input, last pivot), T(n) = T(n-1) + n = n + (n-1) + … + 1 = n(n+1)/2, so O(n²) (n(n-1)/2 comparisons). Avoid with a random or median-of-three pivot.
+Space O(log n) average, O(n) worst. In-place, not stable. Usually fastest in practice. Versus merge sort: quick has no extra array and better cache use but a bad worst case.`],
+["Binary search vs linear search: complete answer",`
+**Binary search** needs a sorted array. Compare the key with mid; discard the half that cannot contain it.
+~ int binarySearch(int a[], int n, int key) {
+~   int low = 0, high = n - 1;
+~   while (low <= high) {
+~     int mid = low + (high - low) / 2;
+~     if (a[mid] == key) return mid;
+~     else if (a[mid] < key) low = mid + 1;
+~     else high = mid - 1; }
+~   return -1; }
+~ int binRec(int a[], int low, int high, int key) {
+~   if (low > high) return -1;
+~   int mid = low + (high - low) / 2;
+~   if (a[mid] == key) return mid;
+~   if (a[mid] < key) return binRec(a, mid + 1, high, key);
+~   return binRec(a, low, mid - 1, key); }
+Dry run, key 70 in {10,20,30,40,50,60,70,80,90}: mid 4 (50 < 70) go right; mid 6 (70) found, 2 comparisons.
+**Derivation.** T(n) = T(n/2) + 1 = T(n/4) + 2 = … = T(n/2ᵏ) + k. At n/2ᵏ = 1, k = log₂n, so T(n) = O(log n). Maximum comparisons ⌊log₂n⌋ + 1 (decision tree with h levels holds 2ʰ − 1 elements).
+| | Linear | Binary |
+| Data | any | sorted |
+| Worst time | O(n) | O(log n) |
+| n = 1,000,000 | 1,000,000 | 20 |
+| Space | O(1) | O(1) / O(log n) recursive |
+| Linked list | works | impractical |
+Sort once and use binary search when more than about 21 searches are needed (n = 1,000).`]];
+
+const $=s=>document.querySelector(s),mn=$("#mn"),nv=$("#nv"),ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let done=ld("cs201done","{}"),flag=ld("cs201flag","{}"),fs=+ld("cs201fs","16")||16,pend="",S={a:0,r:0,t:0},D=[],kn=0,fl=false,tt;
+const ALL=[...U.map(u=>({id:u.id,n:u.n+": "+u.t,k:u.k,c:u.c})),{id:"long",n:"Long answers: 7-mark models",k:L,c:"#b45309"},{id:"rev",n:"Last-night revision",k:R,c:"#475569"}];
+const TOT=ALL.reduce((a,u)=>a+u.k.length,0),cnt=u=>u.k.filter((_,i)=>done[u.id+i]).length,DN=()=>ALL.reduce((a,u)=>a+cnt(u),0),cur=()=>location.hash.slice(1)||"home";
+function toast(m){const t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
+function prog(){const p=Math.round(DN()/TOT*100);$("#pb").style.width=p+"%";$("#pl").textContent="Elementary Data Structures · "+p+"% revised"}
+function hl(){mn.querySelectorAll("pre:not([data-h])").forEach(p=>{p.dataset.h=1;const t=p.textContent;if(!/[;{]/.test(t))return;p.innerHTML=esc(t).replace(/(\/\*.*?\*\/)|\b(int|char|void|struct|return|if|else|for|while|switch|case|break|float|double|const|NULL|sizeof)\b|\b(\d+)\b|\b(malloc|calloc|realloc|free|puts)\b/g,(m,c,k,n,f)=>`<i class="${c?"c":k?"k":n?"n":"f"}">${m}</i>`)})}
+function nav(c){const LB={home:["Home","Dashboard"],flash:["Flashcards","Definitions, formulas"],mock:["Mock quiz","All units mixed"]};nv.innerHTML=["home",...ALL.map(u=>u.id),"flash","mock"].map(id=>{const u=ALL.find(x=>x.id==id),t=LB[id]||[id=="rev"?"Revision":u.n.split(": ")[0],id=="rev"?"Exam plan, formulas":u.n.split(": ")[1]];return `<button data-id="${id}" style="--c:${u?u.c:"#3b5bdb"}" aria-current="${id==c}"><b>${t[0]}</b><small>${t[1]}${u?" · "+cnt(u)+"/"+u.k.length:""}</small>${u?`<span class="pg"><i style="width:${Math.round(cnt(u)/u.k.length*100)}%"></i></span>`:""}</button>`}).join("")}
+function fin(t){nav(cur());hl();prog();document.title=t+" · CS201EDS Notes";const el=pend&&document.getElementById("c-"+pend);pend="";el?el.scrollIntoView():scrollTo(0,0)}
+function go(id,key){pend=key||"";$("#q").value="";cur()==id?route():location.hash=id}
+function card(u,k,i){const y=u.id+i;return `<article class="card" id="c-${y}" style="--c:${u.c}"><h3><span class="num">${i+1}</span>${esc(k[0])}</h3>${md(k[1])}<div class="acts"><button class="rv" data-k="${y}" aria-pressed="${!!done[y]}">${done[y]?"✓ Revised":"Mark as revised"}</button><button class="fl" data-f="${y}" aria-pressed="${!!flag[y]}">${flag[y]?"★ Flagged":"☆ Revise again"}</button></div></article>`}
+const qc=(u,q,i,t)=>`<div class="card qz" style="--c:${u.c}">${t?`<span class="tag">${esc(u.n+": "+u.t)}</span>`:""}<b>${i+1}. ${esc(q[0])}</b>${q[1].map((o,j)=>`<button class="o" data-a="${j}" data-r="${q[2]}">${esc(o)}</button>`).join("")}<div class="ex" hidden>${esc(q[3])}</div></div>`;
+const quiz=u=>u.q?`<h2>Quick quiz</h2>`+u.q.map((q,i)=>qc(u,q,i,0)).join(""):"";
+const pnv=(p,n)=>`<div class="pn">${p?`<button data-go="${p.id}"><small>← Previous</small>${esc(p.n)}</button>`:"<span></span>"}${n?`<button data-go="${n.id}"><small>Next →</small>${esc(n.n)}</button>`:`<button data-go="flash"><small>Next →</small>Flashcards</button>`}</div>`;
+function show(id){const u=ALL.find(x=>x.id==id)||ALL[0],i=ALL.indexOf(u);mn.innerHTML=`<div class="uh" style="--c:${u.c}"><h2>${esc(u.n)}</h2><p class="sub">${u.k.length} topics. Read one, look away, say it from memory, then mark it revised.</p><div class="tools"><button data-x="1">Expand or collapse all dropdowns</button></div></div>`+u.k.map((k,j)=>card(u,k,j)).join("")+quiz(U.find(x=>x.id==u.id)||{})+pnv(ALL[i-1],ALL[i+1]);fin(u.n)}
+const PL=[["u4","Sorting","Likely long questions: merge and quick sort with derivations"],["u5","Searching","Binary search proof and the break-even point"],["u3","Stack and Queue","Expression conversions and the circular queue"],["u2","Arrays and Linked Lists","Address formulas and pointer code"],["u1","Introduction","Definitions, memory allocation, complexity"],["long","7-mark model answers","Rewrite two of them from memory"],["flash","Flashcards","Active recall of definitions and formulas"],["mock","Mock quiz","Test yourself without the notes"],["rev","Last-night revision","Exam plan, formulas, common mistakes"]];
+function home(){const d=DN(),p=Math.round(d/TOT*100),nf=Object.values(flag).filter(Boolean).length;let nx;for(const u of ALL){const i=u.k.findIndex((_,j)=>!done[u.id+j]);if(i>-1){nx=[u.id,u.id+i];break}}
+mn.innerHTML=`<section class="hero"><div class="ring" style="--p:${p}"><span>${p}%</span></div><div><h2>${d==TOT?"Every topic revised. Well done!":"Exam tomorrow. Let's get you ready."}</h2><p>${d} of ${TOT} topics revised${nf?` · ${nf} flagged to look at again`:""}</p><div class="cta">${nx?`<button class="big" data-go="${nx[0]}" data-key="${nx[1]}">Continue where I left off</button>`:""}<button class="big alt" data-go="flash">Flashcards</button><button class="big alt" data-go="mock">Mock quiz</button>${nf?`<button class="big alt" data-go="flag">Review flagged</button>`:""}</div></div></section><h2>Tonight's route</h2><p class="sub">A suggested order. Tap a step to open it.</p><ol class="rt">${PL.map(([id,n,w])=>{const u=ALL.find(x=>x.id==id);return `<li><button data-go="${id}" style="--c:${u?u.c:"#3b5bdb"}"><span><b>${n}</b>${u?" · "+cnt(u)+"/"+u.k.length+" revised":""}<small>${w}</small></span></button></li>`}).join("")}</ol><div class="card"><h3>How to study with this page</h3><ul><li><b>Recall first.</b> Read a topic, close it, and write or say the answer from memory. Only then tap Mark as revised.</li><li><b>Flag what you hesitated on</b> with Revise again, then clear the flags before bed.</li><li><b>Use the timer</b> at the top: 25 minutes of focus, then a 5-minute break.</li><li><b>Finish with</b> Last-night revision, then sleep. A rested mind beats one more hour of cramming.</li></ul></div>`;fin("Home")}
+function flagged(){const h=[];ALL.forEach(u=>u.k.forEach((k,i)=>flag[u.id+i]&&h.push(card(u,k,i).replace("<h3>",`<h3><span class="tag">${esc(u.n)}</span>`))));mn.innerHTML=`<div class="uh"><h2>Flagged topics</h2><p class="sub">${h.length} topic${h.length==1?"":"s"} to look at again.</p></div>`+(h.join("")||"<p>Nothing flagged. Tap Revise again on any topic.</p>");fin("Flagged")}
+function mock(){const Q=U.flatMap(u=>(u.q||[]).map(q=>[u,q])).sort(()=>Math.random()-.5);S={a:0,r:0,t:Q.length};mn.innerHTML=`<div class="uh"><h2>Mock quiz</h2><p class="sub">${Q.length} questions from every unit, shuffled. Answer before you look at the notes.</p></div><p class="score" id="sc">Score 0 / 0 answered · ${Q.length} questions</p>`+Q.map(([u,q],i)=>qc(u,q,i,1)).join("")+`<button class="big" data-go="mock">Shuffle and retry</button>`;fin("Mock quiz")}
+const FC={u1:[["Differentiate static and dynamic memory allocation (3 points).","Static: size fixed at compile time, lives on the stack or global area, freed automatically. Dynamic: size chosen at run time, lives on the heap, programmer must free(). Static is fast but can waste space; dynamic is flexible but risks leaks."],["malloc vs calloc vs realloc: what does each do to the contents?","malloc(n) gives one block of garbage values. calloc(n, size) gives n blocks, all zero. realloc(p, newSize) resizes a block and keeps the old values. free(p) releases it."],["Memory leak vs dangling pointer: define both and give the fix.","Leak: heap memory allocated but never freed, so it stays locked. Dangling pointer: points to memory already freed. Fix: free every malloc once, then set p = NULL."],["Why assign realloc to a temporary pointer first?","If realloc fails it returns NULL. Writing p = realloc(p, ...) would overwrite p and lose the old block (a leak). Use t = realloc(p, ...); if (t != NULL) p = t;"],["List the five properties of an algorithm.","Input (0 or more), output (at least 1), definiteness (clear steps), finiteness (it terminates), effectiveness (every step is basic and doable)."],["Compare Big-O, Omega and Theta. Which is usually quoted for the worst case?","O is an upper bound (f ≤ c·g), Ω a lower bound (f ≥ c·g), Θ a tight bound (both). The worst case is usually quoted with Big-O."],["A dynamic array doubles when full. Why is insert O(1) amortized? Use 16 inserts.","16 writes plus copies at each doubling (1+2+4+8 = 15) is 31 steps. 31/16 ≈ 1.94 steps per insert, a constant, so O(1) amortized even though one insert can cost O(n)."],["ADT vs data structure: explain with a stack.","An ADT says what the operations do (push, pop, peek, LIFO) without saying how. A data structure is the actual code, such as an array stack or a linked stack. Same ADT, different implementations."],["Memoization: what does it save and what does it cost? (Fibonacci n = 30)","Plain recursion makes about 2.7 million calls, O(2ⁿ). Storing results in an array needs only 59 calls, O(n) time, but costs O(n) extra memory."]],u2:[["A[10..20] starts at address 500, 2 bytes per element. Find the address of A[15] and the number of elements.","Address = 500 + (15 − 10) × 2 = 510. Elements = 20 − 10 + 1 = 11."],["Give the row-major and column-major address formulas for an m × n array (0-based).","Row-major: Base + (i×n + j) × size. Column-major: Base + (j×m + i) × size."],["int A[3][4] at 1000 (4 bytes each). Find A[2][1] in both orders.","Row-major: 1000 + (2×4 + 1)×4 = 1036. Column-major: 1000 + (1×3 + 2)×4 = 1020."],["How many shifts for insertion and for deletion at index pos in an array of n elements?","Insertion: n − pos shifts (move a[n-1]..a[pos] right). Deletion: n − 1 − pos shifts. Both are O(n) in the worst case."],["Array vs linked list: give four differences.","Memory: contiguous vs scattered. Size: fixed vs dynamic. Access: O(1) direct vs O(n) sequential. Insert/delete: O(n) shifting vs O(1) at the head. A list also needs an extra pointer per node."],["Inserting a node after p: which link is made first and why?","new->next = p->next first, then p->next = new. The other way round loses the rest of the list."],["Steps to delete the node with value key from a singly list (include the head case).","Walk with p and prev until p->data == key. If prev is NULL, head = p->next; else prev->next = p->next. Then free(p). Search is O(n), unlinking O(1)."],["Reverse a singly linked list: write the loop body and the cost.","next = cur->next; cur->next = prev; prev = cur; cur = next; return prev at the end. Time O(n), space O(1)."],["A is 2×3 and B is 3×4. Is A×B possible? Size of the result and number of multiplications?","Yes, columns of A (3) = rows of B (3). Result is 2×4. Each of the 8 elements needs 3 multiplications, so 24 in total (m·n·p)."],["Why does a C string of 5 characters need 6 bytes?","It ends with the null character '\\0', so size = strlen + 1. 'madam' has strlen 5 and needs 6 bytes."]],u3:[["State the infix to postfix algorithm in 4 lines.","Scan left to right. Operand: output. '(' : push. ')' : pop to output until '(' and discard it. Operator: pop while the top has higher (or equal) precedence, then push. At the end pop everything."],["Convert (A+B)*C−D to postfix and prefix.","Postfix: AB+C*D−. Prefix: −*+ABCD."],["Why is A^B^C written ABC^^ in postfix?","^ is right-associative: A^(B^C). An equal ^ on the stack is not popped, so both ^ stay and are popped at the end, giving ABC^^."],["Evaluate postfix 5 6 2 + * 12 4 / −.","6+2 = 8; 5×8 = 40; 12/4 = 3; 40−3 = 37."],["Which operand is popped first when evaluating postfix, and prefix?","Postfix (scan left to right): the first popped is the right operand b, then a. Prefix (scan right to left): the first popped is the left operand a."],["Array stack: give the empty and full tests and the push and pop statements.","Empty: top == −1. Full: top == MAX−1. Push: stack[++top] = x. Pop: return stack[top−−]. All O(1)."],["Why is a circular queue better than a linear queue? Give the full and empty tests.","A linear queue reports full when rear == MAX−1 even if front cells are free. A circular queue wraps with % and reuses them. Full: (rear+1)%MAX == front. Empty: front == −1."],["Circular queue, MAX = 6, front = 4, rear = 1. How many elements?","(rear − front + MAX) % MAX + 1 = (1 − 4 + 6) % 6 + 1 = 4. They sit at indexes 4, 5, 0, 1."],["Show how a stack helps recursion for fact(3).","Each call is a stack frame: fact(3), fact(2), fact(1), fact(0) are pushed, then they return 1, 1, 2, 6 in reverse order. Very deep recursion causes stack overflow."],["Why is [(a+b]) not balanced? State the algorithm.","Push openers. A closer pops the top, which must be its matching opener; the stack must be empty at the end. Here ] meets ( on top, so it fails."]],u4:[["Define stable and in-place sorting. Which of the five sorts are stable?","Stable: equal keys keep their original order. In-place: O(1) extra space. Stable: bubble, insertion, merge. Not stable: selection, quick."],["Bubble sort: how does early stopping work and what are the best and worst cases?","If a full pass makes no swap the array is sorted, so stop. Best O(n) (already sorted), worst O(n²) with n(n−1)/2 comparisons."],["Trace bubble sort on {5,1,4,2,8}: how many swaps and why?","4 swaps. Swaps equal the number of inversions: (5,1), (5,4), (5,2), (4,2)."],["Why is selection sort not stable? Give an example.","The long-distance swap can jump over an equal key. {4a, 4b, 2}: swapping 2 with 4a gives {2, 4b, 4a}, so the two 4s changed order."],["Insertion sort: give the cases and say when it is the best choice.","Best O(n) (already sorted: n−1 comparisons), average and worst O(n²), space O(1), stable. Best for small or nearly sorted data."],["Explain why merge sort is O(n log n) in every case.","T(n) = 2T(n/2) + n. Each level does about n work and there are log₂n levels, whatever the data. For n = 1024 that is about 1024 × 10 = 10,240 steps."],["Quick sort: how does partition work, when is the worst case, and how to avoid it?","Choose a pivot, move smaller elements left and larger right; the pivot lands in its final place. Worst case O(n²) when the pivot is always the smallest or largest (e.g. sorted input with last pivot). Avoid with a random or median-of-three pivot."],["Merge sort vs quick sort: four differences.","Merge: O(n log n) always, stable, O(n) extra space, not in-place. Quick: O(n²) worst, not stable, in-place with O(log n) stack, usually faster in practice."],["n = 1000: compare n² with n log₂n. Which sort gives guaranteed speed?","n² ≈ 1,000,000 but n log₂n ≈ 9,966, about 100 times fewer. For guaranteed speed and stability choose merge sort."]],u5:[["Linear search: best, average and worst case, and derive the average.","Best 1 comparison O(1); worst n, O(n). Average = (1+2+…+n)/n = (n+1)/2, so O(n)."],["With n = 100 and probability of success 0.5, what is the expected number of comparisons in linear search?","p(n+1)/2 + (1−p)n = 0.5×50.5 + 0.5×100 = 75.25."],["What does binary search need, and what are its steps?","A sorted array with direct index access. Compare the key with a[mid]; if smaller go left (high = mid−1), if larger go right (low = mid+1); stop when found or low > high."],["Derive the O(log n) time of binary search.","T(n) = T(n/2) + 1 = T(n/2ᵏ) + k. At n/2ᵏ = 1, k = log₂n, so T(n) = O(log n). Maximum comparisons = ⌊log₂n⌋ + 1."],["Find the maximum comparisons for n = 1,000 and n = 1,000,000. What happens if n doubles?","n = 1,000: ⌊9.97⌋ + 1 = 10. n = 1,000,000: 19 + 1 = 20. Doubling n adds only one comparison."],["Trace binary search for 35 in {10,20,30,40,50,60,70,80,90}.","mid 4 (50) go left; mid 1 (20) go right; mid 2 (30) go right; mid 3 (40) go left; then low 3 > high 2. Not found after 4 comparisons."],["Why is binary search impractical on a linked list?","There is no direct index access; reaching the middle node costs O(n), which destroys the O(log n) advantage."],["Linear vs binary search: give four differences.","Data: any vs sorted. Time: O(n) vs O(log n). Works on: arrays and lists vs arrays only. Best for: small, unsorted, one search vs large sorted data with many searches."],["n = 1,000 unsorted. When is it worth sorting first and then using binary search?","Linear costs about 500 per search. Sort once (about 10,000) plus 10 per binary search. 500q = 10,000 + 10q gives q ≈ 20.4, so more than about 21 searches."],["Why use mid = low + (high − low)/2 instead of (low + high)/2?","low + high can overflow an int for very large arrays; low + (high − low)/2 never exceeds high."]]};let fu="";
+function fpick(){mn.innerHTML=`<div class="uh"><h2>Flashcards</h2><p class="sub">Pick a unit. Say the answer out loud, then flip. Cards you miss come back at the end.</p></div><ol class="rt">`+[...ALL.slice(0,5).map(u=>[u.id,u.n,u.c]),["all","All units mixed","#3b5bdb"]].map(([k,n,c])=>`<li><button data-fu="${k}" style="--c:${c}"><span><b>${esc(n)}</b><small>${(k=="all"?Object.values(FC).flat():FC[k]).length} cards</small></span></button></li>`).join("")+`</ol>`;fin("Flashcards")}
+function flash(){fpick()}
+function fstart(k){D=(k=="all"?Object.values(FC).flat():FC[k]).slice().sort(()=>Math.random()-.5);fu=k;kn=0;fl=false;const n=(ALL.find(x=>x.id==k)||{n:"All units mixed"}).n;mn.innerHTML=`<div class="uh"><h2>Flashcards: ${esc(n)}</h2><p class="sub">Say the answer out loud, then flip. Cards you miss come back at the end.</p><div class="tools"><button data-go="flash">← Choose another unit</button></div></div><div id="fb"></div>`;fdraw();fin("Flashcards")}
+function fdraw(){const b=$("#fb");if(!D.length){b.innerHTML=`<div class="card"><h3>Deck finished</h3><p>You knew ${kn} cards. Take a short break, then try the mock quiz.</p><div class="cta"><button class="big" data-fu="${fu}">Restart this unit</button><button class="big" data-go="flash">Choose another unit</button><button class="big" data-go="mock">Mock quiz</button></div></div>`;return}const c=D[0];b.innerHTML=`<p class="meta">${kn} known · ${D.length} left</p><button class="fc" data-fc="1"><small>${fl?"Answer":"Recall this"}</small><span${fl?' style="font-size:1rem;font-weight:500;line-height:1.55"':""}>${esc(fl?c[1]:c[0])}</span><em>${fl?"":"Tap to reveal"}</em></button>`+(fl?`<div class="row"><button class="big no" data-fa="0">Again</button><button class="big good" data-fa="1">Got it</button></div>`:"")}
+function route(){const id=cur();({home,flash,mock,flag:flagged}[id]||show)(id)}
+document.addEventListener("click",e=>{const t=e.target;let b;
+if(b=t.closest("nav button"))return go(b.dataset.id);
+if(b=t.closest("[data-go]"))return go(b.dataset.go,b.dataset.key);
+if(b=t.closest(".rv")){const k=b.dataset.k,id=k.replace(/\d+$/,""),u=ALL.find(x=>x.id==id);done[k]=!done[k];sv("cs201done",done);b.setAttribute("aria-pressed",!!done[k]);b.textContent=done[k]?"✓ Revised":"Mark as revised";nav(cur());prog();if(done[k])toast(cnt(u)==u.k.length?"Section complete. Great work!":DN()+" of "+TOT+" topics revised");return}
+if(b=t.closest(".fl")){const k=b.dataset.f;flag[k]=!flag[k];sv("cs201flag",flag);b.setAttribute("aria-pressed",!!flag[k]);b.textContent=flag[k]?"★ Flagged":"☆ Revise again";return}
+if(t.closest("[data-x]")){const o=[...mn.querySelectorAll("details")],a=o.every(d=>d.open);o.forEach(d=>d.open=!a);return}
+if(b=t.closest("[data-fu]"))return fstart(b.dataset.fu);
+if(t.closest("[data-fc]")){fl=!fl;return fdraw()}
+if(b=t.closest("[data-fa]")){+b.dataset.fa?(kn++,D.shift()):D.push(D.shift());fl=false;return fdraw()}
+const o=t.closest(".o");if(o&&!o.parentNode.dataset.d){const p=o.parentNode;p.dataset.d=1;const ok=o.dataset.a==o.dataset.r;o.classList.add(ok?"y":"n");if(!ok)p.querySelector(`[data-a="${o.dataset.r}"]`).classList.add("y");const x=p.querySelector(".ex");x.hidden=false;x.textContent=(ok?"Correct. ":"Not quite. ")+x.textContent;const sc=$("#sc");if(sc){S.a++;S.r+=ok;sc.textContent=`Score ${S.r} / ${S.a} answered · ${S.t} questions${S.a==S.t?" · finished!":""}`}}});
+$("#q").oninput=e=>{const v=e.target.value.trim().toLowerCase();if(v.length<2){route();return}const h=[];ALL.forEach(u=>u.k.forEach((k,i)=>{if((k[0]+" "+k[1]).toLowerCase().includes(v))h.push(card(u,k,i).replace("<h3>",`<h3><span class="tag">${esc(u.n)}</span>`))}));mn.innerHTML=`<h2>Search results</h2><p class="sub">${h.length} matching topic${h.length==1?"":"s"} for "${esc(v)}"</p>`+(h.join("")||"<p>No match. Try a shorter word such as stack, merge or address.</p>");hl()};
+$("#th").onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dk?"light":"dark";try{localStorage.setItem("cs201theme",d.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem("cs201theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+const setFs=()=>document.documentElement.style.setProperty("--fs",fs+"px");setFs();$("#fs").onclick=()=>{fs=fs>=20?16:fs+2;setFs();sv("cs201fs",fs)};
+let T=1500,run=0,mode="Focus",end=0;
+const tf=()=>{$("#tm").textContent=`${run?"⏸":"▶"} ${mode} ${String(T/60|0).padStart(2,"0")}:${String(T%60).padStart(2,"0")}`};
+$("#tm").onclick=()=>{run=!run;if(run)end=Date.now()+T*1000;tf()};$("#tm").ondblclick=()=>{run=0;mode="Focus";T=1500;tf()};
+setInterval(()=>{if(!run)return;T=Math.max(0,Math.round((end-Date.now())/1000));if(!T){mode=mode=="Focus"?"Break":"Focus";T=mode=="Focus"?1500:300;end=Date.now()+T*1000;toast(mode=="Break"?"Focus round done. Take a 5-minute break.":"Break over. Back to focus.")}tf()},500);
+const hh=()=>document.documentElement.style.setProperty("--hh",$("#hd").offsetHeight+"px");new ResizeObserver(hh).observe($("#hd"));hh();
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
